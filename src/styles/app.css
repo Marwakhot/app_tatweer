@@ -1,0 +1,73 @@
+/* The shell: the desk the phone sits on (on a computer), the phone case, the app's screen, the intro, the role screens. */
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: #0b0b0c; color: #fff; -webkit-font-smoothing: antialiased; overscroll-behavior: none;
+  font-family: "Bricolage Grotesque", "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif; }
+button { font: inherit; }
+img { display: block; }
+
+/* ---------- the desk (computer only) ---------- */
+.desk { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(60% 55% at 50% 55%, rgb(201 14 20 / .22), transparent 70%),
+              radial-gradient(rgb(255 255 255 / .05) 1px, transparent 1.4px) 0 0 / 22px 22px, #0b0b0c; }
+
+/* ---------- the phone case ---------- */
+/* the slot takes the phone's scaled size, so the page centres what is actually shown */
+.phone-slot { position: relative; flex: none; }
+.phone { position: relative; flex: none; padding: 12px; border-radius: 68px; background: #121214; transform-origin: 0 0;
+  box-shadow: 0 0 0 2px #3a3a3e, 0 0 0 5px #1b1b1e, 0 0 0 6px #4a4a4f,
+              0 40px 80px -20px rgb(0 0 0 / .8), 0 20px 120px -30px rgb(201 14 20 / .5); }
+.phone-btn { position: absolute; width: 5px; border-radius: 3px; background: #2b2b2f; box-shadow: inset 0 0 0 1px #4a4a4f; }
+.phone-btn--action { left: -10px; top: 150px; height: 34px; }
+.phone-btn--up { left: -10px; top: 215px; height: 64px; }
+.phone-btn--down { left: -10px; top: 295px; height: 64px; }
+.phone-btn--power { right: -10px; top: 250px; height: 100px; }
+
+/* ---------- the app's screen ---------- */
+.app-screen { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+  position: relative; overflow: hidden; isolation: isolate; background: #000; }
+.app-screen--full { position: fixed; inset: 0; }
+.app-screen--framed { --safe-top: 54px; --safe-bottom: 26px; border-radius: 56px; }
+
+/* the iPhone's status bar and home bar, drawn over the app inside the case */
+.status-bar { position: absolute; z-index: 2000; top: 0; left: 0; right: 0; height: 54px; display: flex; align-items: center;
+  justify-content: space-between; padding: 4px 30px 0 46px; color: #fff; pointer-events: none; transition: color .4s ease;
+  font: 600 16px/1 -apple-system, "SF Pro Text", system-ui, sans-serif; }
+.status-time { width: 54px; text-align: center; letter-spacing: -.01em; }
+.island { position: absolute; left: 50%; top: 11px; width: 124px; height: 36px; translate: -50% 0; border-radius: 20px; background: #000; }
+.status-icons { display: flex; align-items: center; gap: 6px; }
+.status-icons svg { fill: currentColor; }
+.battery { position: relative; width: 26px; height: 12.5px; border: 1.2px solid currentColor; border-radius: 4px; opacity: .95; }
+.battery::after { content: ""; position: absolute; right: -4px; top: 3.5px; width: 2px; height: 4px; border-radius: 0 2px 2px 0; background: currentColor; opacity: .5; }
+.battery i { position: absolute; inset: 1.5px; right: 5px; border-radius: 2px; background: currentColor; }
+.home-bar { position: absolute; z-index: 2000; left: 50%; bottom: 8px; width: 134px; height: 5px; translate: -50% 0; border-radius: 3px;
+  background: #fff; opacity: .85; pointer-events: none; transition: background .4s ease; }
+/* dark status bar and home bar on the organiser's yellow */
+.app-screen:has(.role--organiser) :is(.status-bar) { color: #1c1305; }
+.app-screen:has(.role--organiser) .home-bar, .app-screen:has(.role) .home-bar { background: #1c1305; opacity: .7; }
+
+/* ---------- intro (Intro.tsx): the man and the camel drawn in white dashes on a black screen ---------- */
+.intro { --hole: 0px; --feather: 140px; position: absolute; inset: 0; z-index: 1000; }
+/* a plain black sheet. As the pixels swirl out, a hole opens in it from the middle (--hole, set by Intro.tsx),
+   so the red page shows through behind them. */
+.intro::before { content: ""; position: absolute; inset: 0; background: #000;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--hole) - var(--feather)), #000 var(--hole));
+          mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--hole) - var(--feather)), #000 var(--hole)); }
+.intro.opening { pointer-events: none; }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  filter: drop-shadow(0 0 3px rgb(255 245 230 / .55)); }
+
+/* ---------- picking a card: the chosen colour grows over the screen ---------- */
+.who-cover { position: absolute; inset: 0; z-index: 900; pointer-events: all; clip-path: inset(50%); }
+.who-cover[hidden] { display: none; }
+
+/* ---------- a role's screen (empty for now) ---------- */
+.role { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; background: var(--t-paper); color: #1a0d0d; }
+.role-bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: .5rem;
+  padding: calc(var(--safe-top) + .4rem) .9rem .8rem; background: var(--t-main); color: var(--t-on); }
+.role-bar h1 { margin: 0; text-align: center; font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
+.role-back { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px;
+  background: rgb(255 255 255 / .92); color: #15120f; cursor: pointer; }
+.role-back:active { transform: scale(.96); }
+.role-body { flex: 1; }
