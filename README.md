@@ -26,7 +26,7 @@ Open **https://app-tatweer.vercel.app/** and choose **Try a demo as a visitor**.
 | **Explore** | Open a shop and look at its products |
 | **What's on** | Tap a ticket to see the price your stamps give you |
 | **Map** | Tap a pin to see who is there |
-| **Abud** | Ask him to "Book 2 tickets for a workshop" |
+| **Abood** | Ask him to "Book 2 tickets for a workshop" |
 
 All people, businesses and figures in the demo are fictional.
 
@@ -78,15 +78,15 @@ All people, businesses and figures in the demo are fictional.
   <img src="docs/images/map-pin.webp" alt="A maker selected on the map" width="31%">
 </p>
 
-### 🐪 Abud, the camel assistant
+### 🐪 Abood, the camel assistant
 
 - **Just ask.** Tell him what you would like, such as "Order a box of dates".
 - **You stay in control.** He prepares the booking or order, and you confirm it.
 - **Everything in one place.** He can also show your tickets, orders and stamps.
 
 <p align="center">
-  <img src="docs/images/abud.webp" alt="Abud the camel greeting the visitor" width="31%">
-  <img src="docs/images/abud-card.webp" alt="Abud with a workshop booking ready to confirm" width="31%">
+  <img src="docs/images/abood.webp" alt="Abood the camel greeting the visitor" width="31%">
+  <img src="docs/images/abood-card.webp" alt="Abood with a workshop booking ready to confirm" width="31%">
 </p>
 
 ## The website
@@ -109,7 +109,7 @@ Both use the same data, so an order placed in the app appears in the business's 
 | Hosting | Vercel |
 | Data | The Rawi website's API (Python, FastAPI and PostgreSQL) |
 | QR scanning | In the browser, with nothing to install |
-| Abud | Keyword matching in English and some Arabic, using the live shops and events. No AI language model |
+| Abood | Keyword matching in English and some Arabic, using the live shops and events. No AI language model |
 
 ## Run it locally
 

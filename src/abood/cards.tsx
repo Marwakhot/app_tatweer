@@ -3,7 +3,7 @@ import { ApiError, bookEvent, cancelTicket, placeOrder, type CalEvent, type MyOr
 import { aed, areaName, eventTypeName, longDate, productPhoto, shopPhoto, timeOf } from "../visitor/labels";
 import type { Card, Line } from "./agent";
 
-// The cards Abud brings up to do things: events he can book, a booking to confirm, tickets, products he can order, an
+// The cards Abood brings up to do things: events he can book, a booking to confirm, tickets, products he can order, an
 // order to confirm, orders, the passport. When one books, orders or cancels something it reports it with `done`
 // (a line for the history); "Not now" calls `close`.
 

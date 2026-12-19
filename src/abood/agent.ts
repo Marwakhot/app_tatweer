@@ -1,4 +1,4 @@
-// What Abud, the camel agent, understands. A message goes in; out comes what he says and what he puts in the chat for
+// What Abood, the camel agent, understands. A message goes in; out comes what he says and what he puts in the chat for
 // the visitor to act on: events he can book, a booking ready to confirm, tickets, products he can order, an order
 // ready to confirm, orders, the passport. He works from the same API as the rest of the app, so what he books or
 // orders shows up under What's on and in the shops as well.
@@ -12,7 +12,7 @@ import {
 } from "../api";
 import { EVENT_TYPES } from "../visitor/labels";
 
-export const AGENT_NAME = "Abud";
+export const AGENT_NAME = "Abood";
 
 export type Line = { product: Product; qty: number };
 export type Card =
@@ -65,7 +65,7 @@ const STOP = new Set(("a an the i me my we our us you your to of for in on at an
   "near one place places thing things tell more much many really good best nice new today tonight tomorrow weekend week next this coming " +
   "book booking reserve ticket tickets seat seats buy order purchase send deliver people person persons adult adults guest guests box boxes " +
   "under below less than max budget aed dhs dirham dirhams price cost cheap event events shop shops store sign up join attend " +
-  "monday tuesday wednesday thursday friday saturday sunday mon tue wed thu fri sat sun morning afternoon evening abud hey hi please " +
+  "monday tuesday wednesday thursday friday saturday sunday mon tue wed thu fri sat sun morning afternoon evening abood abud hey hi please " +
   "family kids children free couple pair two three four five six seven eight nine ten also just only all some them him her me").split(" "));
 const singular = (t: string) => t.replace(/(ies)$/, "y").replace(/(?<!s)s$/, "");
 const terms = (text: string) => norm(text).split(" ").filter((t) => t.length >= 3 && !STOP.has(t) && !/^\d/.test(t)).map(singular);

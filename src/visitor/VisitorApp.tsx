@@ -8,15 +8,15 @@ import Passport, { spreadCount, spreadOf, stampedProducers } from "./Passport";
 import Profile from "./Profile";
 import Scanner from "./Scanner";
 import StampDetails from "./StampDetails";
-import Abud from "../abud/Abud";
+import Abood from "../abood/Abood";
 
 // The visitor's side of the app, with three tabs: "Passport" (the passport, closed until tapped, and a camera button
 // that scans a stall's QR code to stamp it), "Explore" (the makers and their shops), "What's on" (events and tickets)
 // and "Map" (all of Al Dhafra in 3D, with every maker and event on it; shops and events open the map on themselves). Stamps come from the website's API, so a stall scanned here and
 // one scanned with the phone's own camera on the website end up in the same passport.
 
-type Tab = "passport" | "explore" | "whatson" | "map" | "abud";
-const TABS: [Tab, string][] = [["passport", "Passport"], ["explore", "Explore"], ["whatson", "What's on"], ["map", "Map"], ["abud", "Abud"]];
+type Tab = "passport" | "explore" | "whatson" | "map" | "abood";
+const TABS: [Tab, string][] = [["passport", "Passport"], ["explore", "Explore"], ["whatson", "What's on"], ["map", "Map"], ["abood", "Abood"]];
 
 export default function VisitorApp({ demo, onBack }: { demo: boolean; onBack: () => void }) {
   const [tab, setTab] = useState<Tab>("passport");
@@ -125,7 +125,7 @@ export default function VisitorApp({ demo, onBack }: { demo: boolean; onBack: ()
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
         <div className="v-title">
-          <h1>{tab === "passport" ? "Your passport" : tab === "explore" ? "Explore" : tab === "map" ? "Al Dhafra" : tab === "abud" ? "Abud" : "What's on"}</h1>
+          <h1>{tab === "passport" ? "Your passport" : tab === "explore" ? "Explore" : tab === "map" ? "Al Dhafra" : tab === "abood" ? "Abood" : "What's on"}</h1>
           <p>{data ? `${stamps} ${stamps === 1 ? "stamp" : "stamps"}${data.tier ? ` · ${data.tier.name_en}` : ""}` : loadError ? "Offline" : "Opening…"}</p>
         </div>
         {tab === "passport" && data?.holder ? (
@@ -168,7 +168,7 @@ export default function VisitorApp({ demo, onBack }: { demo: boolean; onBack: ()
       {tab === "map" && <DhafraMap passport={data} focus={mapFocus}
         onOpenShop={(id) => { setShopToOpen(id); setTab("explore"); }}
         onOpenEvent={(id) => { setEventToOpen(id); setTab("whatson"); }} />}
-      <Abud active={tab === "abud"} passport={data} onChanged={load} />
+      <Abood active={tab === "abood"} passport={data} onChanged={load} />
 
       {tab === "passport" && (
         <button type="button" className="v-cam" onClick={() => { setScanError(null); setScanning(true); }} aria-label="Scan a stall's QR code">
@@ -180,7 +180,7 @@ export default function VisitorApp({ demo, onBack }: { demo: boolean; onBack: ()
         {TABS.map(([k, label]) => (
           <button key={k} type="button" className={`v-tab${tab === k ? " v-tab--on" : ""}`} aria-current={tab === k ? "page" : undefined}
             onClick={() => { setShopToOpen(null); setEventToOpen(null); setMapFocus(null); setTab(k); }}>
-            {k === "passport" ? <PassportTabIcon /> : k === "explore" ? <ExploreIcon /> : k === "map" ? <MapIcon /> : k === "abud" ? <img className="v-tab-abud" src="/img/abud/camel-face.webp" alt="" /> : <CalendarIcon />}<span>{label}</span>
+            {k === "passport" ? <PassportTabIcon /> : k === "explore" ? <ExploreIcon /> : k === "map" ? <MapIcon /> : k === "abood" ? <img className="v-tab-abood" src="/img/abood/camel-face.webp" alt="" /> : <CalendarIcon />}<span>{label}</span>
           </button>
         ))}
       </nav>

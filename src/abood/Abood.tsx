@@ -3,7 +3,7 @@ import { ApiError, type CalEvent, type Passport, type ProducerCard } from "../ap
 import { AGENT_NAME, STARTERS, orderCard, think, type Card, type Memory, type Reply } from "./agent";
 import { CardView, type Act } from "./cards";
 
-// Abud's tab. He stands in the middle of the page on a patch of sand and talks to the visitor: his latest words in a
+// Abood's tab. He stands in the middle of the page on a patch of sand and talks to the visitor: his latest words in a
 // speech bubble above him, and when there is something to book or order, a card that slides up while he steps back
 // to make room. He wanders about when he's idle, turns round in 3D, gets bigger as he comes forward, hops when he's
 // tapped and walks to wherever the visitor taps on the sand. The whole conversation (and everything he booked or
@@ -11,7 +11,7 @@ import { CardView, type Act } from "./cards";
 // to other tabs.
 
 type Props = { active: boolean; passport: Passport | null; onChanged: () => void };
-type Entry = { id: number; from: "me" | "abud" | "done"; text: string; at: number };
+type Entry = { id: number; from: "me" | "abood" | "done"; text: string; at: number };
 type Said = { id: number; text: string; card?: Card; chips?: string[] };
 
 let nextId = 1;
@@ -22,7 +22,7 @@ const QUIPS = ["Hehe, that tickles!", "Yalla! What shall we do?", "I know every 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const time = (t: number) => new Date(t).toLocaleTimeString("en-GB", { timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit" });
 
-export default function Abud({ active, passport, onChanged }: Props) {
+export default function Abood({ active, passport, onChanged }: Props) {
   const [said, setSaid] = useState<Said | null>(null);
   const [typed, setTyped] = useState(0);
   const [quip, setQuip] = useState<string | null>(null);
@@ -45,7 +45,7 @@ export default function Abud({ active, passport, onChanged }: Props) {
     setTyped(0);
     setCardOpen(!!r.card);
     setHop((h) => h + 1);
-    log("abud", r.say);
+    log("abood", r.say);
   }, [log]);
 
   // the first time the tab opens he says hello
@@ -236,8 +236,8 @@ function Stage({ active, busy, back, hop, onPoke, children }: StageProps) {
         <button type="button" className="ab-poke" onClick={() => { setFacing((f) => (f === "left" ? "right" : "left")); onPoke(); }} aria-label={`Pat ${AGENT_NAME}`}>
           <span className={`ab-turn${facing === "right" ? " ab-turn--right" : ""}`}>
             <span className="ab-rig" key={hop}>
-              {LEGS.map(([x, y], i) => <img key={i} className={`ab-leg ab-leg${i + 1}`} src={`/img/abud/camel-leg${i + 1}.webp`} alt="" draggable={false} style={{ transformOrigin: `${x}% ${y}%` }} />)}
-              <img className="ab-body" src="/img/abud/camel-body.webp" alt="" draggable={false} />
+              {LEGS.map(([x, y], i) => <img key={i} className={`ab-leg ab-leg${i + 1}`} src={`/img/abood/camel-leg${i + 1}.webp`} alt="" draggable={false} style={{ transformOrigin: `${x}% ${y}%` }} />)}
+              <img className="ab-body" src="/img/abood/camel-body.webp" alt="" draggable={false} />
             </span>
           </span>
         </button>
@@ -257,7 +257,7 @@ function History({ entries, onClose }: { entries: Entry[]; onClose: () => void }
       <button type="button" className="ab-hist-scrim" onClick={onClose} aria-label="Close" />
       <div className="ab-hist-sheet">
         <header>
-          <img src="/img/abud/camel-face.webp" alt="" />
+          <img src="/img/abood/camel-face.webp" alt="" />
           <span><strong>Your chat with {AGENT_NAME}</strong><small>Everything you asked, and everything he did</small></span>
           <button type="button" onClick={onClose} aria-label="Close">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>

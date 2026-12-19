@@ -1,14 +1,14 @@
-/* Abud's tab (src/abud/Abud.tsx): a chat with the camel agent, and the cards he puts in it to book and order. */
+/* Abood's tab (src/abood/Abood.tsx): a chat with the camel agent, and the cards he puts in it to book and order. */
 
 .ab { flex: 1; min-height: 0; display: flex; flex-direction: column; --ab-sand: #fff3dc; --ab-sand-2: #f6e3bf; --ab-kraft: #c9965c; --ab-blue: #24306b; --ab-ink: #2a1a12; }
 .ab[hidden] { display: none; }
 
 /* the five tabs share the bar, so the passport's camera button sits just above it */
-.visitor:has(.v-tab-abud) .v-cam { bottom: calc(var(--safe-bottom) + 4.9rem); transition: bottom .3s ease, transform .2s ease, box-shadow .2s ease; }
-.visitor:has(.v-tab-abud):has(.v-progress) .v-cam { bottom: calc(var(--safe-bottom) + 7.4rem); }
-.v-tabs:has(.v-tab-abud) .v-tab { min-width: 58px; padding-inline: .42rem; }
-.v-tab-abud { width: 26px; height: 26px; margin: -3px 0 -1px; object-fit: contain; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .35)); transition: transform .25s cubic-bezier(.3,1.5,.5,1); }
-.v-tab--on .v-tab-abud { transform: scale(1.12) rotate(-6deg); }
+.visitor:has(.v-tab-abood) .v-cam { bottom: calc(var(--safe-bottom) + 4.9rem); transition: bottom .3s ease, transform .2s ease, box-shadow .2s ease; }
+.visitor:has(.v-tab-abood):has(.v-progress) .v-cam { bottom: calc(var(--safe-bottom) + 7.4rem); }
+.v-tabs:has(.v-tab-abood) .v-tab { min-width: 58px; padding-inline: .42rem; }
+.v-tab-abood { width: 26px; height: 26px; margin: -3px 0 -1px; object-fit: contain; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .35)); transition: transform .25s cubic-bezier(.3,1.5,.5,1); }
+.v-tab--on .v-tab-abood { transform: scale(1.12) rotate(-6deg); }
 
 /* ---------- the stage ---------- */
 .ab { position: relative; }
@@ -90,8 +90,8 @@
 .ab-h { display: flex; align-items: flex-end; gap: .35rem; max-width: 86%; }
 .ab-h p { margin: 0; padding: .5rem .75rem; border-radius: 16px; font-size: .84rem; font-weight: 600; line-height: 1.35; }
 .ab-h time { flex: none; font-size: .6rem; font-weight: 700; color: #a08a78; padding-bottom: 2px; }
-.ab-h--abud { align-self: flex-start; }
-.ab-h--abud p { background: #fff; border-bottom-left-radius: 5px; }
+.ab-h--abood { align-self: flex-start; }
+.ab-h--abood p { background: #fff; border-bottom-left-radius: 5px; }
 .ab-h--me { align-self: flex-end; flex-direction: row-reverse; }
 .ab-h--me p { background: var(--ab-blue); color: #fff; border-bottom-right-radius: 5px; }
 .ab-h--done { align-self: center; max-width: 94%; align-items: center; padding: .1rem .2rem; color: #1f7a45; }
