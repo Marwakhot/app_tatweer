@@ -33,7 +33,7 @@ export type Reply = { say: string; route?: Route; chips?: Chip[]; home?: boolean
 
 export type Knowledge = { producers: ProducerCard[]; events: CalEvent[] };
 
-export const GUIDE_NAME = "Rafeeq";
+export const GUIDE_NAME = "Abood";
 
 export const STARTERS: Chip[] = [
   { label: "Collect a stamp", ask: "scan a stall" },

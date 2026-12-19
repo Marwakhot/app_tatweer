@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { getCalendar, getProducers } from "../api";
 import { GUIDE_NAME, STARTERS, TAB_ORDER, answer, type Chip, type GuideCommand, type Knowledge, type Reply, type Route, type Tab, type Target } from "./brain";
 
-// The camel guide. His face sits in a bubble at the bottom right of the visitor's screen. Tap it and he climbs out,
-// asks what you're after, then walks across the screen to the buttons that get you there and presses them himself
-// (tabs, filters, the camera), so the visitor sees where things are. Afterwards he walks back into his bubble.
+// The camel guide. His face sits in a bubble at the bottom right of the visitor's screen. Tap it and he climbs out
+// and asks what you're after. He stays down at the bottom of the screen: he takes a few steps towards each button that
+// gets you there and sends a little cursor flying from his nose to press it (tabs, filters, the camera), so the visitor
+// sees where things are. Afterwards he walks back into his bubble.
 //
 // He draws over the visitor screen (pointer events only on himself, his bubble and his chat), and sits under the
 // app's sheets and the scanner, which cover him.
@@ -23,7 +24,8 @@ type Spot = { x: number; y: number };   // where his feet are, in the screen's o
 const W = 128, H = Math.round(128 * 1340 / 1010);          // the camel's size on screen
 const NOSE = { x: .24, y: .21 };                            // where his nose is in the picture (facing left)
 const LEGS = [[36.14, 61.57], [54.46, 62.69], [68.81, 62.54], [84.16, 63.06]];   // each leg's hip, % of the picture
-const SPEED = 230;                                          // px per second when walking
+const SPEED = 105;                                          // px per second when walking
+const STROLL = 140;                                         // the furthest he walks from his bubble
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, calm() ? Math.min(ms, 60) : ms));
 
@@ -42,6 +44,8 @@ export default function CamelGuide({ tab, blocked, onCommand }: Props) {
 
   const layer = useRef<HTMLDivElement>(null);
   const camel = useRef<HTMLDivElement>(null);
+  const cursor = useRef<HTMLDivElement>(null);
+  const trail = useRef<SVGSVGElement>(null);
   const home = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -82,30 +86,68 @@ export default function CamelGuide({ tab, blocked, onCommand }: Props) {
     const hop = how === "hop" || Math.abs(dy) > 40;
     setGait(hop ? "hop" : "walk");
     const t = (s: Spot, lift = 0) => `translate(${s.x - W / 2}px, ${s.y - H - lift}px)`;
-    const duration = calm() ? 1 : Math.max(hop ? 620 : 420, (dist / SPEED) * 1000);
+    const duration = calm() ? 1 : Math.max(hop ? 620 : 520, (dist / SPEED) * 1000);
     const frames = hop
       ? [{ transform: t(from) }, { transform: t({ x: from.x + dx / 2, y: Math.min(from.y, to.y) }, 70 + Math.abs(dy) * .1), offset: .5 }, { transform: t(to) }]
       : [{ transform: t(from) }, { transform: t(to) }];
-    const a = camel.current!.animate(frames, { duration, easing: hop ? "cubic-bezier(.45,0,.4,1)" : "linear", fill: "forwards" });
+    const a = camel.current!.animate(frames, { duration, easing: hop ? "cubic-bezier(.45,0,.4,1)" : "cubic-bezier(.42,.05,.58,.95)", fill: "forwards" });
     await a.finished.catch(() => {});
     place(to); a.cancel();
     setGait("");
   }, [place]);
 
-  /** Walk up to an element so his nose is at it. Buttons in the bottom bar: he stands on the bar and bows to them. */
-  const approach = useCallback(async (el: HTMLElement) => {
-    const { w } = frame(), b = local(el), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
-    const bar = document.querySelector(".v-tabs");
-    const floorY = bar ? local(bar).y + 2 : frame().h - 80;
-    const low = cy > floorY - 30;                                   // a tab, or the camera button beside the bar
-    const left = cx < at.current.x;                                 // he turns towards it
+  /** A few steps along the bottom towards an element (never up the page), turning to face it. */
+  const turnTo = useCallback(async (el: HTMLElement) => {
+    const s = stage(), b = local(el), cx = b.x + b.w / 2;
+    const left = cx < at.current.x;
     const reach = (left ? .5 - NOSE.x : NOSE.x - .5) * W;          // from his middle to his nose
-    let x = cx + reach, y = low ? floorY : Math.min(floorY, cy + (1 - NOSE.y) * H - 6);
-    x = Math.max(W / 2 + 2, Math.min(w - W / 2 - 2, x));
-    if (Math.abs(at.current.y - y) < 4 && Math.abs(at.current.x - x) < 4) { setFacing(left ? "left" : "right"); return; }
-    await move({ x, y }, Math.abs(at.current.y - y) > 30 ? "hop" : "walk");
-    setFacing(left ? "left" : "right");
-  }, [frame, local, move]);
+    const x = Math.max(Math.max(W / 2 + 2, s.x - STROLL), Math.min(s.x, cx + reach));
+    if (Math.abs(at.current.x - x) > 6) await move({ x, y: at.current.y });
+    setFacing(cx < at.current.x ? "left" : "right");
+    await wait(220);
+  }, [local, move, stage]);
+
+  /** Where his nose is now. */
+  const nose = useCallback(() => {
+    const { x, y } = at.current, f = facing === "left" ? NOSE.x : 1 - NOSE.x;
+    return { x: x - W / 2 + f * W, y: y - H + NOSE.y * H };
+  }, [facing]);
+
+  /** The cursor flies from his nose along a dotted arc to the element and clicks it. */
+  const point = useCallback(async (el: HTMLElement, from: { x: number; y: number }, ticket: number) => {
+    const c = cursor.current, svg = trail.current;
+    if (!c || !svg) return;
+    const b = local(el), to = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+    const dist = Math.hypot(to.x - from.x, to.y - from.y);
+    const ctrl = { x: (from.x + to.x) / 2 + (to.y < from.y ? -40 : 0), y: Math.min(from.y, to.y) - Math.min(120, 40 + dist * .25) };
+    const at_ = (t: number) => ({ x: (1 - t) ** 2 * from.x + 2 * (1 - t) * t * ctrl.x + t * t * to.x, y: (1 - t) ** 2 * from.y + 2 * (1 - t) * t * ctrl.y + t * t * to.y });
+    const pos = (p: { x: number; y: number }, sc = 1) => `translate(${p.x}px, ${p.y}px) scale(${sc})`;
+    const duration = calm() ? 1 : Math.min(1150, 520 + dist * 1.1);
+    const frames: Keyframe[] = [{ transform: pos(from, .2), opacity: 0, offset: 0 }];
+    for (let k = 1; k <= 16; k++) { const t = k / 16; frames.push({ transform: pos(at_(t), t < .1 ? .6 + t * 4 : 1), opacity: 1, offset: t }); }
+    // a dotted trail that appears behind the cursor as it flies
+    svg.replaceChildren();
+    svg.getAnimations({ subtree: true }).forEach((x) => x.cancel());
+    svg.style.opacity = "1";
+    const dots = Math.max(4, Math.round(dist / 11));
+    for (let k = 1; k < dots - 1; k++) {
+      const t = k / dots, p = at_(t), dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.setAttribute("cx", `${p.x}`); dot.setAttribute("cy", `${p.y}`); dot.setAttribute("r", "2.4");
+      svg.appendChild(dot);
+      dot.animate([{ opacity: 0, transform: "scale(0)" }, { opacity: 1, transform: "scale(1)" }],
+        { duration: calm() ? 1 : 180, delay: calm() ? 0 : t * duration * .95, fill: "backwards", easing: "ease-out" });
+    }
+    const fly = c.animate(frames, { duration, easing: "cubic-bezier(.35,0,.25,1)", fill: "forwards" });
+    await fly.finished.catch(() => {});
+    if (run.current !== ticket) return;
+    const press = c.animate([{ transform: pos(to) }, { transform: pos(to, .72), offset: .4 }, { transform: pos(to) }], { duration: calm() ? 1 : 300, fill: "forwards" });
+    fly.cancel();
+    await wait(110);
+    ripple(el);
+    await press.finished.catch(() => {});
+    c.animate([{ transform: pos(to), opacity: 1 }, { transform: pos({ x: to.x + 6, y: to.y + 8 }, .5), opacity: 0 }], { duration: calm() ? 1 : 380, delay: 180, fill: "forwards" });
+    svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm() ? 1 : 420, delay: 120, fill: "forwards" });
+  }, [local]);
 
   const ripple = useCallback((el: HTMLElement) => {
     const b = local(el), ring = document.createElement("span");
@@ -167,32 +209,32 @@ export default function CamelGuide({ tab, blocked, onCommand }: Props) {
           const v = view.getBoundingClientRect(), r = el.getBoundingClientRect();
           if (r.top < v.top + 40 || r.bottom > v.bottom - 120) { el.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }); await wait(450); }
         }
-        await approach(el);
+        await turnTo(el);
         if (run.current !== ticket) return;
-        setGait("poke");
-        await wait(260);
-        ripple(el);
+        setGait("poke");                                  // a nod as he sends the cursor off
+        const from = nose();
+        await wait(180);
+        await point(el, from, ticket);
+        if (run.current !== ticket) return;
         if (step.then === "press") el.click();
-        await wait(260);
+        await wait(200);
         setGait("");
       }
       if (step.then !== "press") onCommand(step.then);
       await wait(380);
     }
     if (run.current !== ticket) return;
-    // back down if he climbed up somewhere, or up onto a card at the bottom (the map's, the shop's order bar) so he
-    // doesn't stand in front of its buttons; then tell them where they are
+    // his bubble moves up over a card at the bottom (the map's, the shop's order bar): he hops up with it so he
+    // doesn't stand in front of its buttons; then he tells them where they are
     await wait(250);
-    const root = layer.current!.parentElement!;
-    const ledge = [...root.querySelectorAll<HTMLElement>(".mp-card, .order-bar, .v-tabs")].filter((e) => e.offsetParent !== null)
-      .map((e) => local(e).y).sort((a, b) => a - b)[0];
-    if (ledge !== undefined && Math.abs(at.current.y - (ledge + 2)) > 6) await move({ x: at.current.x, y: ledge + 2 }, "hop");
+    const ledge = stage().y;
+    if (Math.abs(at.current.y - ledge) > 6) await move({ x: at.current.x, y: ledge }, "hop");
     if (run.current !== ticket) return;
     setBubble(route.arrive);
     setMode("arrived");
     setGait("hello");
     setTimeout(() => setGait((g) => (g === "hello" ? "" : g)), 900);
-  }, [approach, find, local, move, onCommand, ripple]);
+  }, [find, move, nose, onCommand, point, stage, turnTo]);
 
   const respond = useCallback((reply: Reply, delay = 450) => {
     setTyping(true);
@@ -338,6 +380,14 @@ export default function CamelGuide({ tab, blocked, onCommand }: Props) {
         </section>
       )}
 
+      {out && (
+        <>
+          <svg ref={trail} className="cg-trail" aria-hidden="true" />
+          <div ref={cursor} className="cg-cursor" aria-hidden="true">
+            <svg viewBox="0 0 28 32" width="28" height="32"><path d="M3 2.5 L3 25 L9 19.5 L13 28.5 L17.2 26.6 L13.3 17.8 L21.5 17.5 Z" fill="#fff3dc" stroke="#2a1a12" strokeWidth="2.2" strokeLinejoin="round" /></svg>
+          </div>
+        </>
+      )}
       {out && (
         <div ref={camel} className={`cg-camel${gait ? ` cg--${gait}` : ""}`} style={{ width: W, height: H }}>
           <span className="cg-shadow" aria-hidden="true" />
