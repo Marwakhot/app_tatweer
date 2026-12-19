@@ -1,59 +1,67 @@
-﻿# Rawi app
+# RAWI
 
-The Rawi mobile app, for Liwa 2026. For now it has the intro (the man and the camel, ported from the website), the
-"Who are you at the festival?" demo screen with four cards (Visitor, Student, Business, Organiser), and the visitor's
-side, with three tabs:
+**From visitors to opportunity.** RAWI is a mobile app for visitors to the Liwa 2026 festival. It helps them discover
+the local makers of Al Dhafra, buy from them, and book their events, with a digital passport that rewards every stall
+they visit.
 
-- **Passport**: tap it to open; it turns sideways to fill the phone, and its pages read straight. The first page is
-  the visitor's profile (tap it, or the avatar, to change the name, home country and photo). A stamp for every stall
-  scanned: tap one to see the shop and what was bought there. Swipe (or â€¹ â€º) for the next pages. The camera button
-  scans a stall's QR code.
-- **Explore**: the makers of Al Dhafra, searchable, with a save heart. Each shop lists its products; add them and
-  order (the order is recorded for the business, then sent to them on WhatsApp or picked up).
-- **What's on**: events as vintage printed tickets with a two-tone drawing of what each is about. Each host sets its own stamp
-  offers per event (e.g. 4 stamps for 20% off, 10 stamps for a free ticket; the event's `stamp_offers`), shown on
-  the ticket's stub. Booking gives a ticket code; My tickets lists them (cancel too).
+### [Try the live app: app-tatweer.vercel.app](https://app-tatweer.vercel.app/)
 
-The other three cards open an empty screen for now.
+Choose **Try a demo as a visitor**. No account is needed, and your passport starts with 7 stamps so you can see the
+rewards right away. It works on a phone or a computer.
 
-It is a React + TypeScript web app (Vite). On a computer it shows inside a phone case in the middle of the screen
-(that is the Vercel demo); on a phone it fills the screen. The same code can be wrapped for iOS and Android later
-with Capacitor.
+## Features
 
-## Run it
+### Passport
+- Scan the QR code at a stall to collect its stamp.
+- Collect stamps to level up and earn bigger discounts on events.
+- Tap a stamp to see the shop and what you bought there.
+- Add your name, photo and home country to your profile page.
 
-Start the website's API first (in the TATWEER folder: `.\tasks.ps1 up`, API on http://localhost:8000), then:
+### Explore
+- Browse the makers of Al Dhafra: farms, dates, food, crafts and more.
+- Search by name or product, and save your favourites.
+- Open a shop to read its story, see its products and place an order, for pickup or through WhatsApp.
+
+### What's on
+- Find tours, workshops, farm visits and other events hosted by the makers.
+- Use your stamps for discounts. Each host sets their own offers, up to a free ticket.
+- Book a place and get a ticket code to show at the door. **My tickets** keeps them all together.
+
+### Map
+- See every maker and event on an illustrated 3D map of Al Dhafra.
+- Filter by makers, events or the stamps you have collected.
+- Tap a pin to go to that shop or event.
+
+### Abud, the camel assistant
+- Tell Abud what you want, such as "Book 2 tickets for a workshop" or "Order a box of dates".
+- He finds the options and prepares the booking or order for you to confirm.
+- He can also show your tickets, orders and stamps.
+
+## A two-minute tour
+
+1. Open the [live app](https://app-tatweer.vercel.app/) and choose **Try a demo as a visitor**.
+2. Tap the passport to open it, then tap a stamp.
+3. In **Explore**, open a shop and look at its products.
+4. In **What's on**, open a ticket to see the discount your stamps give you.
+5. In **Map**, tap a pin.
+6. In **Abud**, ask "What's on this weekend?"
+
+## How it's built
+
+- **App:** React, TypeScript and Vite, hosted on Vercel.
+- **Data:** shops, events, bookings, orders and passports come from the RAWI website's API.
+- **QR scanning:** runs in the browser, with nothing to install.
+- **Abud:** matches keywords in English and some Arabic against the live shops and events. He does not use an AI
+  language model.
+
+## Run it locally
+
+You need Node.js and the RAWI website's API running at `http://localhost:8000`.
 
 ```
 npm install
-npm run dev        # http://localhost:5173, /api is proxied to the API
+npm run dev
 ```
 
-**Demo stamps.** With the API's `DEMO_MODE=true` (in the TATWEER `.env`; recreate the container with
-`docker compose up -d api` after changing it), a first-time visitor starts with their own passport holding 7 stamps
-(Friend of Liwa, 15% off events, 3 short of Liwa Ambassador; levels: 4 stamps 10%, 7 â†’ 15%, 10 â†’ 20%, 15 â†’ 25%) and a past purchase at the first 4 of those shops, so the
-levels, discounts, tickets and stamp details show straight away.
-Each browser gets its own. With `DEMO_MODE=false` visitors start empty. `VITE_DEMO=false` turns it off in the app.
-
-To try a scan: log in to the website as a business (e.g. `farm@liwa.test` / `demo1234`), open the stall QR code
-and point the app's camera at it (or choose a photo of it). The code changes every 20 seconds.
-
-Testing the intro: `?introAt=4` starts it 4 seconds in, `&introFreeze` holds that frame.
-
-## Deploy on Vercel
-
-Import the folder as a project. `vercel.json` sets the build (`npm run build`, output `dist`).
-
-Before the passport works there, add a rewrite to `vercel.json` that sends `/api/(.*)` to the deployed API
-(`https://<your-api>/api/$1`), above the catch-all rewrite. The passport is kept in a cookie, so the API has to be
-reached through the app's own domain like this, not called cross-site.
-
-## Where things come from
-
-The intro, card art and colours are copied from the website (`TATWEER/web`: `intro.js`, `index.html`,
-`index.js`, `demo.css`, `themes.css`). The app has no backend of its own: it uses the website's API. It uses the
-public visitor endpoints: `passport`, `passport/me` and `passport/orders` (added for the app: profile, and the
-orders placed with this passport), `passport/stamps` (added to the website for the app: the JSON version of the
-stall scan link `/s/{token}`), `producers`, `businesses/{id}`, `businesses/{id}/orders`, `calendar`,
-`events/{id}/bookings`, `passport/bookings` and, for the demo, `demo/passport` (also added for the app). Shops and events have no photos in the database yet, so each kind
-shows one of the website's Liwa photos (`public/img/places`) until they do.
+Then open http://localhost:5173. To use an API at another address, set `LIWA_API` before starting. For the demo
+passport to start with stamps, the API needs `DEMO_MODE=true`.
