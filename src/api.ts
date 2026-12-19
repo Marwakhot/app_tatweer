@@ -33,12 +33,12 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     r = await fetch(path, { credentials: "include", ...init, headers: { "content-type": "application/json", ...init?.headers } });
   } catch {
-    throw new ApiError("Can't reach Liwa right now. Check your connection and try again.", "OFFLINE");
+    throw new ApiError("Can't reach Rawi right now. Check your connection and try again.", "OFFLINE");
   }
   const body = await r.json().catch(() => null);
   if (!r.ok) {
     const e = body?.error;
-    if (!e && r.status >= 500) throw new ApiError("Can't reach Liwa right now. Try again in a moment.", "OFFLINE");
+    if (!e && r.status >= 500) throw new ApiError("Can't reach Rawi right now. Try again in a moment.", "OFFLINE");
     throw new ApiError(e?.message || "Something went wrong. Try again.", e?.code || "ERROR");
   }
   return body as T;

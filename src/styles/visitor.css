@@ -99,9 +99,9 @@
 .pp-title { margin-top: 18px; font-family: Cinzel, "Trajan Pro", Georgia, serif; font-weight: 700; font-size: 23px; letter-spacing: .06em; line-height: 1; }
 .pp-title-ar { margin-top: 5px; font-family: Amiri, "Traditional Arabic", serif; font-weight: 700; font-size: 15px; line-height: 1.1; }
 .pp-emblem { width: 96px; height: 96px; margin-top: auto; margin-bottom: auto; color: var(--gold); filter: drop-shadow(0 1px 0 rgb(60 0 0 / .45)); }
-.pp-cover-logo { height: 30px; width: auto; filter: drop-shadow(0 1px 0 rgb(60 0 0 / .4)); }
-.pp-cover-logo > path, .pp-cover-logo text { fill: var(--gold); }
-.pp-cover-logo g[stroke] { stroke: var(--gold); }
+.pp-cover-logo { height: 44px; width: auto; filter: drop-shadow(0 1px 0 rgb(60 0 0 / .4)); }
+.pp-cover-logo .rawi-face { fill: var(--gold); }
+.pp-cover-logo .rawi-edge { fill: #8a5f1c; }
 
 /* the back cover, under the right-hand page */
 .pp-half--right { position: absolute; left: var(--pw); top: 0; width: var(--pw); height: var(--ph); padding: 5px 5px 5px 0; border-radius: 3px 12px 12px 3px;

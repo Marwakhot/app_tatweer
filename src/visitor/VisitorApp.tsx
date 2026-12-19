@@ -68,7 +68,7 @@ export default function VisitorApp({ demo, onBack }: { demo: boolean; onBack: ()
     if (code && code === lastFailed.current.code && Date.now() - lastFailed.current.at < 4000) return;
     const fail = (msg: string) => { setScanError(msg); lastFailed.current = { code, at: Date.now() }; };
     if (!code) return fail("Couldn't find a QR code in that photo. Try a closer, sharper one.");
-    if (!code.includes("liwa:s:")) return fail("That isn't a Liwa stall code. Scan the QR code on the stall's screen.");
+    if (!code.includes("liwa:s:")) return fail("That isn't a Rawi stall code. Scan the QR code on the stall's screen.");
     setBusy(true); setScanError(null);
     try {
       const res = await stampPassport(code);

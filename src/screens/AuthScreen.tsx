@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
-import LiwaLogo from "../components/LiwaLogo";
+import RawiLogo from "../components/RawiLogo";
 import { ApiError, loginPassport, registerPassport } from "../api";
 import { countries } from "../visitor/Profile";
 
@@ -45,12 +45,12 @@ export default function AuthScreen({ arrived, leaving, onEnter }: Props) {
   return (
     <div className={`demo-page au${arrived ? " arrived" : ""}${leaving ? " leaving" : ""}`}>
       <header className="bar">
-        <span className="brand" aria-label="LIWA 2026, Moreeb Dune"><LiwaLogo /></span>
+        <span className="brand" role="img" aria-label="RAWI, from visitors to opportunity"><RawiLogo tagline /></span>
       </header>
 
       <main className="demo-sheet">
         <div className="demo-head">
-          <p className="demo-eyebrow">Liwa 2026 · your passport</p>
+          <p className="demo-eyebrow">Rawi · your passport</p>
           <h1 className="demo-title">Welcome to the festival</h1>
           <p className="demo-lede">Collect stamps at every stall, book events and shop the makers of Al Dhafra.</p>
         </div>

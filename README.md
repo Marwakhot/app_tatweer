@@ -1,6 +1,6 @@
-﻿# Liwa app
+﻿# Rawi app
 
-The mobile app for Liwa 2026. For now it has the intro (the man and the camel, ported from the website), the
+The Rawi mobile app, for Liwa 2026. For now it has the intro (the man and the camel, ported from the website), the
 "Who are you at the festival?" demo screen with four cards (Visitor, Student, Business, Organiser), and the visitor's
 side, with three tabs:
 
@@ -50,7 +50,7 @@ reached through the app's own domain like this, not called cross-site.
 
 ## Where things come from
 
-The intro, logo, card art and colours are copied from the website (`TATWEER/web`: `intro.js`, `index.html`,
+The intro, card art and colours are copied from the website (`TATWEER/web`: `intro.js`, `index.html`,
 `index.js`, `demo.css`, `themes.css`). The app has no backend of its own: it uses the website's API. It uses the
 public visitor endpoints: `passport`, `passport/me` and `passport/orders` (added for the app: profile, and the
 orders placed with this passport), `passport/stamps` (added to the website for the app: the JSON version of the

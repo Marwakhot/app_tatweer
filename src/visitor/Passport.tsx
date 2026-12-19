@@ -1,9 +1,9 @@
 import type { Passport as PassportData, Producer } from "../api";
-import LiwaLogo from "../components/LiwaLogo";
+import RawiLogo from "../components/RawiLogo";
 import { Barcode, CoverEmblem, HolderPhoto } from "./art";
 import Stamp, { stampDate } from "./Stamp";
 
-// The Liwa passport, drawn like a painted storybook prop: a worn red cover with gold foil, a festival ticket and
+// The Rawi passport, drawn like a painted storybook prop: a worn red cover with gold foil, a festival ticket and
 // coloured tabs tucked in, cream pages with a faint palm pattern. Closed it stands upright; opened, the cover swings
 // back on its spine and the whole book turns sideways to fill the phone: the left-hand page on top, the right-hand
 // page below. What is printed on each page is turned back the other way (.pp-sheet), so it reads straight.
@@ -69,7 +69,7 @@ export default function Passport({ data, open, spread, turn, fresh, onOpen, onSt
         <div className="pp-extras" aria-hidden="true">
           <div className="pp-ticket">
             <Barcode value={number + "t"} className="pp-ticket-code" />
-            <span className="pp-ticket-end"><span>LIWA</span></span>
+            <span className="pp-ticket-end"><span>RAWI</span></span>
           </div>
           <span className="pp-tab pp-tab--orange" />
           <span className="pp-tab pp-tab--violet" />
@@ -92,7 +92,7 @@ export default function Passport({ data, open, spread, turn, fresh, onOpen, onSt
         <div className="pp-cover">
           <button type="button" className="pp-face pp-face--front" onClick={onOpen} disabled={open}
             aria-label="Open your passport">
-            <LiwaLogo className="pp-cover-logo" />
+            <RawiLogo className="pp-cover-logo" />
             <span className="pp-title">PASSPORT</span>
             <span className="pp-title-ar" lang="ar">جواز سفر</span>
             <CoverEmblem />
@@ -120,13 +120,13 @@ function DataPage({ data, number, issued, stamps, onEdit }: DataProps) {
   const name = h?.display_name ?? "Visitor";
   const country = countryName(h?.home_country);
   const mrzName = name.toUpperCase().normalize("NFD").replace(/[^A-Z]+/g, "<");
-  const line1 = `P<LIWA${mrzName}`.padEnd(44, "<").slice(0, 44);
+  const line1 = `P<RAWI${mrzName}`.padEnd(44, "<").slice(0, 44);
   const line2 = `${number}<${(h?.home_country ?? "XXX").toUpperCase().padEnd(3, "<")}2026${String(stamps).padStart(3, "0")}`.padEnd(44, "<").slice(0, 44);
 
   return (
     <button type="button" className="pp-data" onClick={onEdit} disabled={!onEdit} aria-label="Edit your profile">
       <span className="pp-head">
-        <b>LIWA PASSPORT</b><span lang="ar">جواز ليوا</span><span className="pp-head-no">No. {number}</span>
+        <b>RAWI PASSPORT</b><span lang="ar">جواز راوي</span><span className="pp-head-no">No. {number}</span>
       </span>
       <span className="pp-data-body">
         <span className="pp-photo">
